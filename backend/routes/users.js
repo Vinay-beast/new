@@ -195,37 +195,4 @@ router.put('/password', auth, async (req, res) => {
     }
 });
 
-// -----------------------------
-// Addresses (create; list added for convenience)
-// -----------------------------
-router.get('/addresses', auth, async (req, res) => {
-    try {
-        const [rows] = await pool.query(
-            'SELECT id, label, recipient, street, city, state, zip FROM addresses WHERE user_id = ? ORDER BY id DESC',
-            [req.user.id]
-        );
-        res.json(rows);
-    } catch (err) {
-        console.error('Error listing addresses:', err);
-        res.status(500).json({ message: 'Server error while fetching addresses' });
-    }
-});
-
-router.post('/addresses', auth, async (req, res) => {
-    try {
-        const { label, recipient, street, city, state, zip } = req.body;
-        if (!label || !recipient || !street || !city || !state || !zip) {
-            return res.status(400).json({ message: 'All address fields are required' });
-        }
-        const [result] = await pool.query(
-            'INSERT INTO addresses (user_id, label, recipient, street, city, state, zip) VALUES (?, ?, ?, ?, ?, ?, ?)',
-            [req.user.id, label, recipient, street, city, state, zip]
-        );
-        return res.status(201).json({ id: result.insertId, message: 'Address added successfully' });
-    } catch (err) {
-        console.error('Error adding address:', err);
-        return res.status(500).json({ message: 'Server error while adding address' });
-    }
-});
-
 module.exports = router;
