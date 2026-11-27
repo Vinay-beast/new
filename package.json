@@ -1,6 +1,16 @@
 {
-  "dependencies": {
-    "@supabase/supabase-js": "^2.103.3",
-    "pg": "^8.20.0"
+  "name": "booknook-monorepo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "BookNook React frontend, legacy frontend, and Express backend",
+  "engines": {
+    "node": "22.x"
+  },
+  "scripts": {
+    "dev": "npm --prefix frontend-react run dev",
+    "dev:backend": "npm --prefix backend run dev",
+    "build": "node scripts/build-pages.mjs",
+    "preview": "node scripts/preview-pages.mjs",
+    "start": "npm --prefix backend start"
   }
 }
