@@ -10,7 +10,7 @@
     "dev": "npm --prefix frontend-react run dev",
     "dev:backend": "npm --prefix backend run dev",
     "build": "node scripts/build-pages.mjs",
-    "preview": "node scripts/preview-pages.mjs",
+    "preview": "npm --prefix frontend-react run preview -- --outDir ../dist",
     "start": "npm --prefix backend start"
   }
 }

@@ -8,7 +8,7 @@ const path = require('path');
 const morgan = require('morgan');
 const compression = require('compression'); // gzip compression for faster responses
 
-const pool = require('./config/database');          // mysql2/promise pool
+const pool = require('./config/database');
 const auth = require('./middleware/auth');           // your JWT middleware
 
 const admin = require('firebase-admin');

@@ -105,7 +105,7 @@ router.post('/books', async (req, res) => {
                  VALUES (?, ?, ?, ?, ?, ?, ?, ?, NOW())`;
         const params = [id, title, author, price, stock, description, image_url, cover];
 
-        await pool.query(sql, params); // "pool" should be your mysql2 pool variable
+        await pool.query(sql, params);
         const [rows] = await pool.query('SELECT * FROM books WHERE id = ?', [id]);
         res.json({ success: true, book: rows[0] });
     } catch (err) {

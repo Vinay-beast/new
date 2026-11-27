@@ -25,7 +25,7 @@ npm --prefix frontend-react ci
 npm --prefix backend ci
 ```
 
-Copy the `.env.example` in each app folder to `.env` and fill in your backend credentials.
+Set your backend credentials in `backend/.env`. For local development, set `VITE_API_URL=http://localhost:5000/api` in `frontend-react/.env`.
 
 Start the backend and frontend in separate terminals:
 

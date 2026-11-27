@@ -8,7 +8,6 @@ on:
       - 'frontend/**'
       - 'scripts/**'
       - 'package.json'
-      - 'package-lock.json'
       - '.github/workflows/deploy-pages.yml'
   pull_request:
     branches: [main]
