@@ -1,7 +1,7 @@
 // backend/routes/resolutionAgent.js
 // MULTI-AGENT RESOLUTION & SUPPORT SYSTEM
 // Features: 4 Specialized Agents (Intent Classifier, Data Retrieval, Resolution Engine, Response Composer)
-// Uses: Groq API (FREE) with Llama 3.3 70B
+// Uses Groq API with the shared model configuration.
 
 const router = require('express').Router();
 const pool = require('../config/database');
@@ -14,7 +14,7 @@ const crypto = require('crypto');
 // ============================================
 const GROQ_API_KEY = process.env.GROQ_API_KEY;
 const GROQ_API_URL = 'api.groq.com';
-const GROQ_MODEL = 'llama-3.3-70b-versatile';
+const groqConfig = require('../config/groq');
 
 // ============================================
 // AGENT DEFINITIONS — 4 specialized agents
@@ -118,7 +118,7 @@ async function callGroqAgent(agentType, userMessage, context = '') {
 
     return new Promise((resolve, reject) => {
         const requestBody = JSON.stringify({
-            model: GROQ_MODEL,
+            ...groqConfig,
             messages: [
                 { role: 'system', content: agent.systemPrompt },
                 { role: 'user', content: context ? `${context}\n\nUser Query: ${userMessage}` : userMessage }

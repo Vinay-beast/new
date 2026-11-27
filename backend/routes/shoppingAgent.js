@@ -12,7 +12,7 @@ const auth = require('../middleware/auth');
 // Groq API Config (using same as bookSearch)
 const GROQ_API_KEY = process.env.GROQ_API_KEY;
 const GROQ_API_URL = 'api.groq.com';
-const GROQ_MODEL = 'llama-3.3-70b-versatile';
+const groqConfig = require('../config/groq');
 
 // ============================================
 // GROQ API HELPER
@@ -21,7 +21,7 @@ const GROQ_MODEL = 'llama-3.3-70b-versatile';
 async function callGroqAI(systemPrompt, userMessage) {
     return new Promise((resolve, reject) => {
         const payload = JSON.stringify({
-            model: GROQ_MODEL,
+            ...groqConfig,
             messages: [
                 { role: 'system', content: systemPrompt },
                 { role: 'user', content: userMessage }

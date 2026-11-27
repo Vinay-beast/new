@@ -37,7 +37,7 @@ const documentClient = new DocumentAnalysisClient(
 // Groq API Config
 const GROQ_API_KEY = process.env.GROQ_API_KEY;
 const GROQ_API_URL = 'api.groq.com';
-const GROQ_MODEL = 'llama-3.3-70b-versatile';
+const groqConfig = require('../config/groq');
 
 // ============================================
 // AGENT DEFINITIONS
@@ -101,7 +101,7 @@ async function callGroqAgent(agentType, userMessage, context = '') {
 
     return new Promise((resolve, reject) => {
         const requestBody = JSON.stringify({
-            model: GROQ_MODEL,
+            ...groqConfig,
             messages: [
                 { role: 'system', content: agent.systemPrompt },
                 { role: 'user', content: context ? `${context}\n\n${userMessage}` : userMessage }

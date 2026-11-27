@@ -20,6 +20,8 @@ npm run dev
 
 The backend uses the existing Supabase PostgreSQL database through `DATABASE_URL`. Azure, Firebase Admin, payment, and AI credentials belong in the backend environment. Never put these secrets in `VITE_*` variables, which are embedded in the public frontend build.
 
+The recommendation, shopping, image-search, and support agents use Groq. Their shared model defaults to `openai/gpt-oss-120b`; set `GROQ_MODEL` in Render to override it with a model available to your Groq account. Keep `GROQ_API_KEY` in the backend environment. The former `llama-3.3-70b-versatile` model is no longer available on standard Groq accounts.
+
 ## GitHub Pages
 
 ```sh
