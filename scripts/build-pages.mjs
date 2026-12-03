@@ -1,5 +1,5 @@
 import { spawnSync } from 'node:child_process';
-import { cp, mkdir, rm, writeFile } from 'node:fs/promises';
+import { cp, mkdir, rm } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -38,5 +38,4 @@ await mkdir(legacy, { recursive: true });
 for (const name of ['index.html', 'styles.css', 'api.js', 'app.js', 'pdf-reader.js', 'razorpay-integration.js']) {
     await cp(path.join(root, 'frontend', name), path.join(legacy, name));
 }
-await writeFile(path.join(output, '.nojekyll'), '');
 console.log(`Pages build ready: ${env.VITE_BASE_PATH} and ${env.VITE_BASE_PATH}legacy/`);
